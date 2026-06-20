@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>フィンランド・オウル移住ブリーフィング</title>
+<style>
+  :root{
+    --snow:#F1F5F8;
+    --paper:#FFFFFF;
+    --ink:#15242E;
+    --ink-soft:#46586A;
+    --faint:#83939F;
+    --blue:#1E5570;        /* deep lake blue — brand identity */
+    --blue-2:#2C7FA6;      /* brighter blue — structure & links */
+    --blue-wash:#E7EFF4;
+    --sun:#C97E33;         /* warm accent — the migration/Japan lens */
+    --sun-wash:#FAF0E4;
+    --line:#E1E8ED;
+    --line-2:#CCD8E0;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Noto Sans JP",Meiryo,sans-serif;
+    --mono:ui-monospace,"SF Mono","Menlo","Roboto Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--snow);color:var(--ink);
+    font-family:var(--sans);font-size:16.5px;line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+  }
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* ---------- COVER ---------- */
+  .cover{background:linear-gradient(160deg,#1E5570 0%,#16475F 55%,#123B50 100%);color:#EAF2F7}
+  .cover-in{max-width:1120px;margin:0 auto;padding:60px 28px 46px}
+  .cover .eyebrow{color:#9FC6DA}
+  .cover h1{
+    font-size:clamp(32px,6vw,58px);font-weight:800;letter-spacing:-.02em;line-height:1.06;
+    margin:.3em 0 .4em;color:#fff;
+  }
+  .cover .sub{font-size:clamp(16px,2.2vw,20px);max-width:54ch;color:#D4E4EE;line-height:1.6}
+  .cover .meta{margin-top:26px;display:flex;gap:26px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:#9FC6DA;letter-spacing:.04em}
+  .cover .meta b{color:#EAF2F7;font-weight:600}
+
+  /* ---------- TABS ---------- */
+  .tabbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-2)}
+  .tabbar-in{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;gap:2px;overflow-x:auto}
+  .tab{
+    appearance:none;border:none;background:none;cursor:pointer;
+    font-family:var(--sans);font-size:14.5px;font-weight:650;color:var(--ink-soft);
+    padding:16px 16px 13px;border-bottom:3px solid transparent;white-space:nowrap;
+    display:flex;align-items:center;gap:9px;transition:color .15s,border-color .15s;
+  }
+  .tab .tn{font-family:var(--mono);font-size:11px;color:var(--faint);font-weight:600}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+  .tab[aria-selected="true"] .tn{color:var(--blue)}
+  :focus-visible{outline:2px solid var(--sun);outline-offset:2px;border-radius:3px}
+
+  /* ---------- PANELS ---------- */
+  .panel{display:none;padding:44px 0 70px}
+  .panel.active{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.panel.active{animation:none}}
+
+  .phead{max-width:62ch;margin-bottom:8px}
+  .phead .eyebrow{color:var(--sun)}
+  .phead h2{font-size:clamp(25px,4vw,36px);font-weight:800;letter-spacing:-.018em;line-height:1.12;margin:.25em 0 .3em}
+  .phead p{color:var(--ink-soft);font-size:17px;margin:0}
+
+  .stats{display:flex;gap:1px;flex-wrap:wrap;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:26px 0 6px}
+  .stat{background:var(--paper);padding:15px 20px;flex:1 1 160px}
+  .stat .v{font-family:var(--mono);font-size:20px;color:var(--blue);font-weight:600;line-height:1.2}
+  .stat .v small{font-size:12.5px;color:var(--ink-soft)}
+  .stat .k{font-size:12.5px;color:var(--faint);margin-top:4px}
+
+  .secbar{display:flex;align-items:baseline;gap:12px;margin:40px 0 18px}
+  .secbar h3{font-size:19px;font-weight:750;letter-spacing:-.01em;margin:0;color:var(--blue)}
+  .secbar .rule{flex:1;height:1px;background:var(--line-2)}
+
+  /* perspective cards (parallel topics — NO sequence numbering) */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:780px){.grid{grid-template-columns:1fr}}
+  .persp{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .persp .eyebrow{color:var(--blue-2);display:block;margin-bottom:6px}
+  .persp h4{font-size:17.5px;font-weight:750;margin:0 0 8px;letter-spacing:-.01em}
+  .persp p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.66}
+  .note{margin-top:14px;background:var(--sun-wash);border-left:3px solid var(--sun);border-radius:0 8px 8px 0;padding:11px 14px}
+  .note .nk{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);font-weight:700;display:block;margin-bottom:3px}
+  .note p{margin:0;color:#6A4A22;font-size:14px;line-height:1.6}
+
+  /* tables */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:20px 0;background:var(--paper)}
+  table{border-collapse:collapse;width:100%;min-width:560px}
+  th,td{padding:11px 14px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}
+  thead th{background:var(--blue-wash);color:var(--blue);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+  tbody th{font-weight:700;color:var(--ink)}
+  td{color:var(--ink-soft)}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+  tr.total th,tr.total td{background:#FBF6EE;color:var(--ink);font-weight:700;border-top:2px solid var(--sun)}
+  .cold{color:#3F7CA8;font-weight:600}.warm{color:#C97E33;font-weight:600}
+
+  /* daylight ribbon (signature) */
+  .ribbon{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:20px 0}
+  .ribbon .cap{font-size:13px;color:var(--ink-soft);margin:0 0 16px}
+  .rowd{display:grid;grid-template-columns:34px 1fr 60px;align-items:center;gap:12px;margin:5px 0}
+  .rowd .m{font-family:var(--mono);font-size:12px;color:var(--faint)}
+  .rowd .track{height:16px;background:#16242E;border-radius:8px;overflow:hidden;position:relative}
+  .rowd .day{height:100%;background:linear-gradient(90deg,#E9B463,#F4D38A);border-radius:8px}
+  .rowd .h{font-family:var(--mono);font-size:12px;color:var(--ink-soft);text-align:right}
+
+  /* timeline (real sequence — numbering IS meaningful here) */
+  .timeline{position:relative;margin:18px 0;padding-left:8px}
+  .tl{position:relative;padding:0 0 22px 30px;border-left:2px solid var(--line-2)}
+  .tl:last-child{border-left-color:transparent;padding-bottom:0}
+  .tl::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--blue)}
+  .tl .when{font-family:var(--mono);font-size:11.5px;color:var(--sun);font-weight:700;letter-spacing:.03em}
+  .tl h4{margin:3px 0 4px;font-size:16px;font-weight:700}
+  .tl p{margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.6}
+
+  .callout{background:var(--blue-wash);border:1px solid #CFE0EA;border-radius:12px;padding:18px 22px;margin:22px 0}
+  .callout p{margin:0;color:#1B4257;font-size:15px}
+  .callout strong{color:var(--blue)}
+
+  .src{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.03em;margin-top:14px}
+
+  /* footer */
+  footer{background:#16242E;color:#B8C6D0}
+  .foot{max-width:1120px;margin:0 auto;padding:38px 28px 60px}
+  .foot .eyebrow{color:#6F8497;display:block;margin-bottom:16px}
+  .srclist{columns:2;column-gap:36px;font-size:12.5px;line-height:1.5}
+  .srclist div{break-inside:avoid;margin-bottom:11px}
+  .srclist b{color:#DCE6EC;display:block;font-size:12px}
+  .srclist span{font-family:var(--mono);font-size:10.5px;color:#7E909E;word-break:break-all}
+  .disc{margin-top:26px;padding-top:20px;border-top:1px solid #2A3A46;font-size:12.5px;color:#8094A0;max-width:80ch;line-height:1.6}
+  /* Q&A accordion */
+  .qcat{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:30px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--blue-wash)}
+  .qa{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:0 0 9px;overflow:hidden}
+  .qa>summary{list-style:none;cursor:pointer;padding:15px 46px 15px 18px;position:relative;font-weight:700;font-size:15.5px;color:var(--ink);line-height:1.5}
+  .qa>summary::-webkit-details-marker{display:none}
+  .qa>summary .qmk{font-family:var(--mono);font-size:12px;color:var(--blue-2);font-weight:700;margin-right:8px}
+  .qa>summary::after{content:"+";position:absolute;right:17px;top:12px;font-family:var(--mono);font-size:20px;color:var(--blue-2);transition:transform .2s}
+  .qa[open]>summary::after{content:"\2013"}
+  .qa[open]>summary{border-bottom:1px solid var(--line)}
+  .qa .ans{padding:15px 18px 18px;color:var(--ink-soft);font-size:15px;line-height:1.72}
+  .qa .ans p{margin:0 0 11px}.qa .ans p:last-child{margin:0}
+  .qa .ans strong{color:var(--ink)}
+  .qa .ans .imp{display:inline-block;background:var(--sun-wash);border:1px solid #E7D2B5;border-radius:8px;padding:11px 13px;color:#6A4A22;font-size:14.5px}
+  .qbadge{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--sun);border-radius:20px;padding:2px 8px;margin-left:8px;vertical-align:middle;font-weight:700}
+  /* relocation steps */
+  .phase{margin:36px 0 14px;display:flex;align-items:center;gap:12px}
+  .phase .pl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:6px;padding:5px 11px;font-weight:700;white-space:nowrap}
+  .phase h3{font-size:18px;font-weight:750;margin:0;color:var(--ink);letter-spacing:-.01em}
+  .phase .rule{flex:1;height:1px;background:var(--line-2)}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 12px}
+  .step-h{display:flex;gap:13px;align-items:flex-start;margin-bottom:8px}
+  .step-n{font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;background:var(--blue-2);min-width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .step-h h4{font-size:16.5px;font-weight:750;margin:0;letter-spacing:-.01em;padding-top:4px;line-height:1.35}
+  .step>p{margin:0 0 12px;color:var(--ink-soft);font-size:14.5px;line-height:1.65}
+  .exps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:680px){.exps{grid-template-columns:1fr}}
+  .exp{border-radius:8px;padding:11px 13px;font-size:13px;line-height:1.58}
+  .exp .el{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:5px}
+  .exp p{margin:0}
+  .exp.fi{background:var(--blue-wash);border:1px solid #CFE0EA}
+  .exp.fi .el{color:var(--blue)}.exp.fi p{color:#234e64}
+  .exp.gen{background:var(--sun-wash);border:1px solid #EADBC4}
+  .exp.gen .el{color:var(--sun)}.exp.gen p{color:#6a4a22}
+  @media(max-width:560px){.srclist{columns:1}.wrap,.cover-in,.foot{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <span class="eyebrow">Relocation briefing · 移住検討資料</span>
+    <h1>フィンランド<br>暮らしと博士の現実</h1>
+    <p class="sub">北欧の博士ポジション（例えばオウル大学等）を軸に、国・町・仕事・家計・引越し実務を実情報で整理した共有用資料。家族や周囲に渡せるよう、各項目に「日本からの移住メモ」を添えています。</p>
+    <div class="meta">
+      <span><b>構成</b> 7タブ(国 / 町 / 博士 / 家計 / 移住ステップ / Q&amp;A / 持ち物・通関・引越)</span>
+      <span><b>対象</b> 北欧の大学の博士研究員（例：オウル大学）</span>
+      <span><b>更新</b> 2026年6月</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="セクション">
+  <div class="tabbar-in" role="tablist">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="tn">01</span>フィンランド</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false"><span class="tn">02</span>町と気候(例:Oulu)</button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false"><span class="tn">03</span>博士の現実</button>
+    <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false"><span class="tn">04</span>家計と暮らし</button>
+    <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false"><span class="tn">05</span>移住ステップ</button>
+    <button class="tab" role="tab" id="t6" aria-controls="p6" aria-selected="false"><span class="tn">06</span>Q&amp;A</button>
+    <button class="tab" role="tab" id="t7" aria-controls="p7" aria-selected="false"><span class="tn">07</span>持ち物・引越プラン</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="panel active" id="p1" role="tabpanel" aria-labelledby="t1">
+  <div class="phead">
+    <span class="eyebrow">国の特徴 · Suomi / Finland</span>
+    <h2>フィンランドという国</h2>
+    <p>言語・社会・気質・制度の全体像。北欧の高信頼社会で、英語が高度に通用する一方、生活の基層はフィンランド語という二層構造が要点です。日常の文化から社会インフラまでを掘り下げます。</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">2</div><div class="k">公用語(フィンランド語・スウェーデン語)</div></div>
+    <div class="stat"><div class="v">世界最高水準</div><div class="k">英語能力指数・安全度・幸福度</div></div>
+    <div class="stat"><div class="v">約18万</div><div class="k">湖の数 — 森と湖の国</div></div>
+    <div class="stat"><div class="v">112</div><div class="k">緊急通報(全国共通・無料)</div></div>
+  </div>
+
+  <div class="secbar"><h3>18の観点 + 移住メモ</h3><div class="rule"></div></div>
+  <div class="grid">
+
+    <article class="persp">
+      <span class="eyebrow">Language</span>
+      <h4>言語 — フィンランド語の独自性</h4>
+      <p>フィンランド語はウラル語族で印欧語と系統が異なり、名詞の格変化が15もあるなど文法構造は非常に独特です。スウェーデン語も公用語として法的に位置づけられています。英語は若年層や都市部、学術・ITの職場で高度に通用します。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>語族が全く違い学習負荷は高いですが、母音中心でローマ字的な綴りと発音は、実は日本語話者にとって口に出しやすい特徴があります。定住・就職拡大には現地語の学習が極めて有効です。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">English</span>
+      <h4>英語の通用度 — 着任直後の安心</h4>
+      <p>EF英語能力指数などで常に世界トップクラスに位置します。スーパーのレジ、役所の窓口、銀行、病院に至るまで、生活のあらゆる場面で英語による対応が広く浸透しており、日常生活は英語だけでほぼ回せます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>着任直後は英語のみでソフトランディングが可能です。ただし、公式な契約書や税務書類はフィンランド語/スウェーデン語が原本となることが多く、翻訳ツールや専門家のサポートが要る場面も多々あります。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Society & Trust</span>
+      <h4>高信頼・低汚職・フラットな社会</h4>
+      <p>透明性が高く、法の支配が徹底されており、汚職が世界で最も少ない国の一つです。社会のヒエラルキーは非常にフラットで、職場でも上司をファーストネームで呼び合い、意見を直接的に伝えることが推奨されます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>「言わなくても察する」文化はありません。問題があれば率直に言語化することが求められます。上司とも対等に議論できる風通しの良さは、研究者にとって非常に働きやすい環境です。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Digital Gov</span>
+      <h4>高度な電子政府と個人ID</h4>
+      <p>手続きは高度にデジタル化されており、本人確認コード（henkilötunnus）と銀行のオンライン認証（Bank ID）が生活のあらゆる基盤になります。これらがあれば、税務申告から医療予約までオンラインで完結します。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>手続きは明快ですが「順序」が命です。DVV(人口データ局)登録→henkilötunnus取得→銀行口座開設→Bank ID取得、というドミノ倒しの最初のピースをいかに早く倒すかが着任の鍵です。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Tax & welfare</span>
+      <h4>高福祉・高負担の構造</h4>
+      <p>消費税（VAT）は標準25.5%、所得税も累進制で負担は重めです。その分、医療・教育・育児支援などの公共サービスが手厚く設計されています。半年超の滞在で税居住者となり、全世界所得が課税対象となります。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>額面からの天引き額を見ると日本の感覚より手取りが目減りしますが、その分「いざという時の不安」が社会化されています。就労開始にはVero(税務署)で発行される税カードが必須です。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Healthcare</span>
+      <h4>医療 — 高品質だが「待つ」公的制度</h4>
+      <p>公的医療は高品質ですが、命に関わらない非緊急の症状（風邪や軽度の怪我）では専門医に診てもらうまでに長い待ち時間が発生します。社会保険はKelaが運営し、Kelaカードで受診費や薬剤費の還付を受けられます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>渡航前に健診・歯科治療を日本で済ませておくのが鉄則です。雇用されている研究者の場合、公的医療の列に並ばずとも「職域医療（産業医）」を即座に利用できる特権があり、これが非常に大きな実利となります。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Education</span>
+      <h4>教育 — 無償で国際的評価が高い</h4>
+      <p>公教育は大学や基礎教育を含めて原則無償（EU/EEA外の留学生の英語学位プログラムを除く）であり、教員の質が高く国際的に高く評価されています。詰め込み式ではなく、自律性を重んじる教育方針です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>子どもの保育や学校は無償〜所得連動で、家計への教育費負担が極めて小さいのがメリットです。ただし、将来日本に帰国する予定がある場合、日本語の読み書きや算数の進度については家庭内での独自カリキュラムが必須です。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Work-Life Balance</span>
+      <h4>徹底したワークライフバランス</h4>
+      <p>労働時間は厳格に守られ、夕方16時には多くの人が退社して家族との時間や趣味に充てます。有給休暇も年間5〜6週間取得するのが当たり前で、特に夏（7月）は社会全体が「夏休みモード」に入り機能が低下します。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>「残業＝頑張っている」という価値観は皆無で、むしろタイムマネジメントができていないと見なされます。家族を最優先する文化は、子育て中の研究者にとって圧倒的な精神的ゆとりをもたらします。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Nature & Everyman's Right</span>
+      <h4>自然の享受と「自然享受権」</h4>
+      <p>「自然享受権（Jokamiehenoikeus）」という法的権利があり、他人の私有地であっても（庭や耕作地などを除き）自由に森を歩き、野生のベリーやキノコを採集し、湖で泳ぐことが認められています。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>週末は森でブルーベリーやリンゴンベリーを摘み、自家製のパイを焼くといった生活が日常になります。自然との距離の近さは、フィンランド生活最大の魅力の一つです。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Safety</span>
+      <h4>安全 — 世界最高水準の体感治安</h4>
+      <p>Global Peace Index上位の常連であり、暴力犯罪は西欧の主要都市と比較しても明確に少ないです。犯罪の多くは自転車泥棒などの非暴力の財産犯です。子どもが一人で登下校することも一般的です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>体感治安は非常に高く、夜間の単独行動や子育て環境の安心感は日本に近い、あるいはそれ以上です。この絶対的な安全・安心感は、移住生活のストレスを底辺で支える強力なプラス材料です。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Climate</span>
+      <h4>気候と住宅インフラ（防寒）</h4>
+      <p>冬は長く厳寒ですが、住宅の断熱性能は世界トップクラスです。トリプルガラスの窓と、地域熱供給（Kaukolämpö）によるセントラルヒーティングが完備されており、室内では真冬でもTシャツで過ごせるほど快適です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>日本の冬の家のような「底冷え」や「脱衣所の寒さ」とは無縁です。外に出る時だけの重装備（防寒具、スパイク靴）さえ徹底すれば、物理的な寒さそのものは十分にコントロール可能です。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Culture & Sisu</span>
+      <h4>気質 — 静けさと「シス」</h4>
+      <p>静かでパーソナルスペースを広く取る文化です。過度な愛想笑いやスモールトークは少なく、沈黙を気まずいと感じません。困難に耐え抜く内面的な強さ・粘り強さを表す「Sisu（シス）」という概念が国民性を象徴します。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>初対面では冷たく見えることもありますが、一度仲良くなると非常に誠実で深い関係を築けます。無理に場を盛り上げる必要がないため、内向的な日本人にとっては非常に居心地が良い社会とも言えます。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Cost of living</span>
+      <h4>物価とキャッシュレス・中古文化</h4>
+      <p>物価は高め（特にアルコールと外食）。完全なキャッシュレス社会であり、現金はほぼ使いません。スーパー（Prisma, K-Citymarket, Lidl）の活用と、Tori.fiやFacebookを通じた巨大な中古品売買ネットワークが生活の基盤です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>外食は高く自炊が基本となります。引っ越し初期の家具や冬の防寒具、自転車などは新品で買わず、中古エコシステムを活用することで初期費用を劇的に抑えるのが「現地の知恵」です。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Coffee Culture</span>
+      <h4>世界一のコーヒー消費国</h4>
+      <p>一人当たりのコーヒー消費量が世界一で、労働法でも「コーヒー休憩（Kahvitauko）」が権利として保障されています。職場では日に何度もコーヒーサーバーの前に集まり、短い歓談を交わします。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>職場のコーヒーブレイクは、寡黙なフィンランド人たちとインフォーマルな情報交換をする非常に重要なソーシャルハブです。お酒の飲み会がない代わりに、ここが人間関係の接着剤になります。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Sauna</span>
+      <h4>サウナ — 神聖な日常空間</h4>
+      <p>人口550万人に対してサウナが300万以上あると言われ、自宅のアパートからオフィス、大学の施設まで至る所にあります。身を清める場所であり、精神的なリラックスと社会的な接点の両方を担う文化の中核です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>日本の「サウナブーム」とは異なり、生活に完全に溶け込んだインフラです。「一緒にサウナに入る」ことは心の距離を縮める最強のアイスブレイクであり、誘われたらぜひ参加すべきです。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Recycling</span>
+      <h4>徹底したリサイクル（Pantti）</h4>
+      <p>環境意識が極めて高く、特にペットボトルや缶には「Pantti（デポジット）」という仕組みが導入されています。購入時に容器代（15〜40セント）を上乗せして払い、スーパーの回収機に入れるとレシートで返金される仕組みです。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>ゴミの分別は非常に細かく、この回収システムのおかげで道端に空き缶が落ちていることは皆無です。日常生活の中で自然とサーキュラーエコノミーに参加することになります。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Equality</span>
+      <h4>ジェンダー平等と多様性</h4>
+      <p>世界経済フォーラムのジェンダー・ギャップ指数で常にトップ層に位置します。夫婦共働きがデフォルトであり、男性の育児休暇取得や家事分担も完全に当たり前の社会規範として定着しています。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>「夫が働き、妻が専業主婦として支える」という日本的なモデルは少数派となります。配偶者も自らのキャリアや社会との接点（語学学習やコミュニティ活動）を持つことが、長期的な適応の鍵となります。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Geopolitics</span>
+      <h4>地政学 — NATO加盟・対ロ国境</h4>
+      <p>長年の軍事的中立政策を転換し、2023年にNATOに加盟しました。ロシアとの長い東部国境を有しており、情勢に応じて国境の管理や閉鎖など、安全保障上の措置を機動的に講じています。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>日常生活への直接的な脅威や影響は現状限定的ですが、ロシア上空を飛べないことによる日本との航空便の長時間化・高騰など、間接的な影響は生活設計（帰省計画）に直結します。</p></div>
+    </article>
+
+  </div>
+  <p class="src">出典: InfoFinland / Migri / Vero / Kela / Global Peace Index / 各市移住ガイド</p>
+</section>
+
+<section class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+  <div class="phead">
+    <span class="eyebrow">町の特徴 · Northern tech hub, 65°N</span>
+    <h2>北部中核都市の暮らし(例：オウル)</h2>
+    <p>例えばオウル(Oulu)のような北フィンランドの主要都市は、高度な技術産業と大学、そして至近の雄大な自然が同居するコンパクトシティです。最大の生活インパクトである「光の振れ幅」と、地域特有の文化を紐解きます。</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">65.0°N</div><div class="k">緯度(北極圏のすぐ南・オウルの例)</div></div>
+    <div class="stat"><div class="v">約20万</div><div class="k">人口(北部最大の都市・オウルの例)</div></div>
+    <div class="stat"><div class="v">6G Flagship</div><div class="k">世界初の6G研究拠点</div></div>
+    <div class="stat"><div class="v">約1時間</div><div class="k">Helsinkiへ空路(鉄道等でも接続)</div></div>
+  </div>
+
+  <div class="secbar"><h3>町の18の観点 + 移住メモ</h3><div class="rule"></div></div>
+  <div class="grid">
+
+    <article class="persp">
+      <span class="eyebrow">Location</span>
+      <h4>位置と規模</h4>
+      <p>北緯65度付近、北極圏のすぐ南に位置する北フィンランド最大の都市圏。市域はコンパクトにまとまっており、自転車やバスで短時間でどこへでもアクセスできるのが特徴です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>日本の地方中核市に近い規模感で、過度な喧騒がなく暮らしやすいです。首都Helsinkiへは空路約1時間、長距離鉄道(VR)も走っており、孤立感はありません。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Language</span>
+      <h4>言語環境</h4>
+      <p>生活の基本言語はフィンランド語ですが、大学・技術産業・国際コミュニティの存在感が大きいため、市中のカフェや公共施設でも英語が非常に広く、かつ流暢に通用します。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>着任直後は英語のみで生活が立ち上がります。さらに、市が主導する移民向けの英語話者サポート窓口が充実しているため、行政手続きのハードルも比較的低いです。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Tech hub & 6G</span>
+      <h4>技術都市のDNAと6G拠点</h4>
+      <p>かつてのNokiaの携帯電話開発拠点を源流に持つICTの集積地。現在もエレクトロニクス、無線通信、ヘルステック分野のスタートアップが活発で、大学には世界初の6G研究拠点「6G Flagship」があります。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>配偶者がIT・エンジニアリング・リサーチ系のバックグラウンドを持つ場合、就職の可能性が開ける産業基盤があります。産学連携のミートアップも頻繁に開催されています。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">University town</span>
+      <h4>大学都市・若い人口</h4>
+      <p>例えばオウル大学のような総合大学と応用科学大学を擁し、人口に対する学生の割合が高く、平均年齢も約39歳とフィンランドの中では若い活気のある町です。国際色も豊かです。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>留学生や外国人研究者が多いため、国際コミュニティのイベントが多く、初期の孤立を防ぎやすい環境です。町全体が「よそ者」を受け入れる土壌を持っています。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Cycling Infrastructure</span>
+      <h4>世界有数の冬季自転車都市</h4>
+      <p>「冬でも自転車に乗る町」として世界的に有名です。Baana（自転車専用の高速ネットワーク）が整備されており、車道よりも自転車道の除雪が優先されるという徹底したインフラ管理が行われています。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>スパイク付きの冬用タイヤを履かせれば、雪の上でも驚くほど普通に走れます。車を購入・維持する高いコストを掛けずとも、一年中自転車通勤が可能なのは家計に大いに助かります。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Nature Accessibility</span>
+      <h4>自然アクセスとボスニア湾</h4>
+      <p>森、湖、そして海（ボスニア湾）に隣接しており、中心街から少し自転車を走らせるだけで大自然に入れます。ハイキング、カヤック、そして冬は凍結した海の上を歩いたりスキーをしたりする体験が日常です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>アウトドア好きには理想郷です。週末に車で数時間かけなくても、自宅のすぐ裏からクロスカントリースキーのコース（照明付き）が伸びているような環境です。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Aurora Borealis</span>
+      <h4>オーロラ（北極光）の観測</h4>
+      <p>オーロラベルトに近いため、秋から冬の晴れた夜には、町の少し暗い場所（湖畔や海岸エリアなど）に出るだけで、肉眼で美しいオーロラを観測できるチャンスが年に何度も訪れます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>特別なツアーに参加せずとも、オーロラ予報アプリの通知を見てから近所の湖畔に歩いて行くだけで絶景に出会えます。これは長い冬を乗り切るための最大のエンターテインメントになります。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Housing</span>
+      <h4>住宅事情</h4>
+      <p>アパートの賃貸は「無家具（ただし冷蔵庫・オーブン等の主要家電は備え付け）」が基本です。敷金は家賃の1〜2ヶ月分で、ペット可の物件も豊富。市の住宅会社や学生向け財団の安価な物件もあります。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>家具は中古調達が定番です。また、暖房費は家賃込み（地域熱供給）であることが多いですが、電気代や水道代は別契約のことがあるため、契約内容の確認が必要です。学年開始前（夏）は物件競争が激化します。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Services & Transport</span>
+      <h4>公共サービス・交通網</h4>
+      <p>市内交通はバスが中心。医療は地域の保健福祉管轄で、公共サービスの信頼性は高い水準に保たれています。空港からは国内ハブはもちろん、季節によっては欧州主要都市への直行便も飛びます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>バスの定期券と自転車があれば生活は完全に回ります。行政手続きのオンライン化が進んでいるため、市役所に直接出向く用事自体が着任初期以外はあまり発生しません。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Family & Schools</span>
+      <h4>子育て・保育・国際校</h4>
+      <p>市の保育（早期教育）は所得連動制で費用負担が抑えられ、基礎教育は無償。英語でカリキュラムを提供する公立のインターナショナルスクール（無料・要言語審査）も存在し、多様な教育ニーズに応えます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>子連れ移住における教育費・環境の不安は極めて小さいです。保育の枠確保には数ヶ月のリードタイムが必要なため、着任が決まったら早めの申請（順番待ち登録）を推奨します。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Support & Integration</span>
+      <h4>国際コミュニティと公的支援</h4>
+      <p>市や地域経済局が運営する移住者のワンストップ窓口（International House等）が、居住登録から保育、配偶者の就職支援まで英語でサポートを提供します。外国人住民同士のSNSグループも極めて活発です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>行政が「外国人材の定着」に予算と人を割いて本気で取り組んでいます。着任前からオンラインで面談を申し込むなど、支援窓口を積極的に使い倒すことが立ち上げを加速させます。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Culture Capital 2026</span>
+      <h4>欧州文化首都(2026)</h4>
+      <p>2026年の「欧州文化首都」に選出されており（オウルの場合）、インフラ整備や数百に及ぶアート・音楽・地域の文化イベントが年間を通じて計画され、町全体が活気づくタイミングを迎えます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>着任年がまさに文化首都イヤーに当たる場合、町が最も刺激的で歓迎ムードに包まれる時期に重なります。休日のイベント参加を通じて、現地コミュニティに溶け込む絶好の機会となります。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Light & Climate (Winter)</span>
+      <h4>極端な気候 — 長い冬と極夜</h4>
+      <p>亜寒帯気候(Dfc)。11月から3月まで長く厳しい冬が続きます。最も特徴的なのは「光の欠乏」で、12月の冬至前後には日照時間が約4時間となり、太陽が地平線すれすれを這うようにしか昇りません。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>この「暗さ」こそが北欧移住の最大の試練です。冬季うつ（SAD）対策として、朝の光療法ライトの使用、ビタミンDサプリの摂取、暗くても外に出て運動することが現地の常識的なサバイバル術です。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Light & Climate (Summer)</span>
+      <h4>極端な気候 — 短い夏と白夜</h4>
+      <p>長い冬の反動として、夏（6月〜8月）は爆発的な生命力に満ちます。6月の夏至（Juhannus）の頃には昼の長さが約22時間となり、真夜中でも外で読書ができるほど明るい「白夜」に近い状態が続きます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>夏の美しさは冬の苦労を忘れさせるほど格別です。一方で、夜になっても暗くならないため、遮光カーテン（Pimennysverho）とアイマスクを導入しないと睡眠リズムが完全に破壊されます。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Mökki Culture</span>
+      <h4>サマーコテージ（Mökki）の週末</h4>
+      <p>多くのフィンランド人は森や湖畔に「Mökki（サマーコテージ）」を所有するかレンタルし、週末や夏休みに逃避します。電気や水道がない質素な小屋で薪を割り、サウナに入り、湖に飛び込む「何もしない贅沢」を愛します。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>フィンランド人の友人ができれば、Mökkiに招待される機会があるかもしれません。彼らの「本当の豊かさ」の根源に触れる体験であり、自然と共に生きる感覚を最も強烈に味わえます。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Public Libraries</span>
+      <h4>拡張された公共図書館</h4>
+      <p>フィンランドの図書館は単なる本の貸出所ではなく、巨大な「コミュニティ・リビング」です。ミシン、3Dプリンター、楽器の練習室、工具などを無料で借りることができ、市民の活動拠点となっています。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>暖かく安全で、お金を使わずに何時間でも滞在できる最強のインフラです。語学学習のスペースとして、あるいは配偶者のクリエイティブな活動拠点としてフル活用できます。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Local Cuisine</span>
+      <h4>特有の食文化</h4>
+      <p>サーモンスープ（Lohikeitto）やトナカイ肉の煮込みなどのフィンランド料理に加え、北部特有の伝統食（例えば豚の血を使ったパンケーキのようなRössypottuなど）も存在します。ベリーやキノコなど森の恵みが中心です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>新鮮なサーモンは絶品ですが、食事のバリエーションは日本に比べると単調になりがちです。スーパーの食材を工夫し、自ら和食や多国籍料理を自炊するスキルがQOLを直撃します。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Community Layout</span>
+      <h4>グリッド状の都市と森の融合</h4>
+      <p>中心市街地は歴史的なグリッド状の区画で商業施設が密集する一方、少し外周に出ると住宅地と深い森、広大なテクノロジーパークがシームレスに混ざり合うように都市計画がなされています。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>「都市の利便性」と「森の静寂」を日々の生活の中で切り替えることができます。職場（大学・研究エリア）と住居、スーパー、そして散歩道の動線をイメージして家を探すのがポイントです。</p></div>
+    </article>
+
+  </div>
+
+  <div class="secbar"><h3>移住者向けの公式サポート(市の例)</h3><div class="rule"></div></div>
+  <div class="callout"><p><strong>移住者サポート窓口の活用:</strong> 多くの都市では市が運営する移住者のワンストップ窓口（例：International House）が存在します。<strong>Welcome Office</strong> のような窓口が個別の移住相談を無料で提供し、対面やメールで手厚く案内してくれます。主に<strong>窓口相談・起業・保育/学校の案内・フィンランド語コース・仕事/キャリア・社会保障/給付・就学</strong>のテーマ別支援を整理しています。<strong>統合トレーニング(kotoutumiskoulutus)</strong>は仕事や生活に必要なフィンランド語とフィンランド社会の学習機会で、随時申込み可。配偶者の求職プロセスや統合関連サービスもここで案内されます。ボードゲーム会やネットワーキング等のイベントも定期開催され、初期の孤立を防ぐ安全網として機能します。</p></div>
+
+  <div class="secbar"><h3>昼の長さ — 1年の振れ幅(北緯65度付近)</h3><div class="rule"></div></div>
+  <div class="ribbon">
+    <p class="cap">月ごとの「昼の長さ(日の出〜日の入りの概算)」。明るい帯が昼、濃い部分が夜。12月の約4時間から6月の約22時間まで、生活リズムが大きく変わります。</p>
+    <div class="rowd"><span class="m">1月</span><div class="track"><div class="day" style="width:21%"></div></div><span class="h">≈5h</span></div>
+    <div class="rowd"><span class="m">2月</span><div class="track"><div class="day" style="width:33%"></div></div><span class="h">≈8h</span></div>
+    <div class="rowd"><span class="m">3月</span><div class="track"><div class="day" style="width:48%"></div></div><span class="h">≈11.5h</span></div>
+    <div class="rowd"><span class="m">4月</span><div class="track"><div class="day" style="width:63%"></div></div><span class="h">≈15h</span></div>
+    <div class="rowd"><span class="m">5月</span><div class="track"><div class="day" style="width:77%"></div></div><span class="h">≈18.5h</span></div>
+    <div class="rowd"><span class="m">6月</span><div class="track"><div class="day" style="width:92%"></div></div><span class="h">≈22h</span></div>
+    <div class="rowd"><span class="m">7月</span><div class="track"><div class="day" style="width:83%"></div></div><span class="h">≈20h</span></div>
+    <div class="rowd"><span class="m">8月</span><div class="track"><div class="day" style="width:69%"></div></div><span class="h">≈16.5h</span></div>
+    <div class="rowd"><span class="m">9月</span><div class="track"><div class="day" style="width:54%"></div></div><span class="h">≈13h</span></div>
+    <div class="rowd"><span class="m">10月</span><div class="track"><div class="day" style="width:40%"></div></div><span class="h">≈9.5h</span></div>
+    <div class="rowd"><span class="m">11月</span><div class="track"><div class="day" style="width:25%"></div></div><span class="h">≈6h</span></div>
+    <div class="rowd"><span class="m">12月</span><div class="track"><div class="day" style="width:17%"></div></div><span class="h">≈4h</span></div>
+  </div>
+
+  <div class="secbar"><h3>月別の気温・日照・天気</h3><div class="rule"></div></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>月</th><th>平均最高</th><th>平均最低</th><th>昼の長さ</th><th>日照(時/日)</th><th>傾向</th></tr></thead>
+      <tbody>
+        <tr><th>1月</th><td class="cold">-7°C</td><td class="cold">-12°C</td><td>約5時間</td><td>約1</td><td>厳寒・積雪・高湿</td></tr>
+        <tr><th>2月</th><td class="cold">-7°C</td><td class="cold">-12°C</td><td>約8時間</td><td>約2</td><td>最も寒い月・積雪</td></tr>
+        <tr><th>3月</th><td class="cold">-2°C</td><td class="cold">-8°C</td><td>約11.5時間</td><td>約4</td><td>残雪・日が伸びる</td></tr>
+        <tr><th>4月</th><td>+4°C</td><td class="cold">-2°C</td><td>約15時間</td><td>約6</td><td>雪解け・白夜期へ(下旬)</td></tr>
+        <tr><th>5月</th><td class="warm">+12°C</td><td>+4°C</td><td>約18.5時間</td><td>約9</td><td>春本番・明るい</td></tr>
+        <tr><th>6月</th><td class="warm">+18°C</td><td>+10°C</td><td>約22時間</td><td>約10</td><td>白夜に近い・夏至</td></tr>
+        <tr><th>7月</th><td class="warm">+20°C</td><td>+13°C</td><td>約20時間</td><td>約10</td><td>最も暖かい・降雨やや多</td></tr>
+        <tr><th>8月</th><td class="warm">+18°C</td><td>+11°C</td><td>約16.5時間</td><td>約7</td><td>温暖・白夜期終(中旬)</td></tr>
+        <tr><th>9月</th><td class="warm">+12°C</td><td>+6°C</td><td>約13時間</td><td>約4</td><td>紅葉(ruska)・秋</td></tr>
+        <tr><th>10月</th><td>+5°C</td><td>+1°C</td><td>約9.5時間</td><td>約2</td><td>冷え込み・初雪</td></tr>
+        <tr><th>11月</th><td class="cold">-1°C</td><td class="cold">-4°C</td><td>約6時間</td><td>約1</td><td>暗く湿潤・降雪</td></tr>
+        <tr><th>12月</th><td class="cold">-5°C</td><td class="cold">-9°C</td><td>約4時間</td><td>約0.2</td><td>最も暗い・極夜に近い</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><p><strong>読み方:</strong> 数値は長期平均(おおむね1991〜2020年)で、出典・年により多少前後します。要点は、<strong>11〜2月は日照が極端に少なく寒い</strong>こと、<strong>4月下旬〜8月中旬は「白夜期」で夜も完全には暗くならない</strong>こと。冬の暗さへの備えと、夏の明るさを生かす生活設計がポイントです。</p></div>
+  <p class="src">出典: Weather Atlas / weather2travel / Climates to Travel / timeanddate(気温・日照・昼長)</p>
+</section>
+
+<section class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+  <div class="phead">
+    <span class="eyebrow">仕事の実態 · Doctoral Researcher</span>
+    <h2>博士ポジションの現実</h2>
+    <p>例えばオウル大学などの北欧の博士研究員公募から一般に読み取れる、契約・給与・福利・タイムラインの実情。日本の「博士課程学生」とは別物の「雇用」です。</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">3年</div><div class="k">有期雇用(試用6ヶ月)</div></div>
+    <div class="stat"><div class="v">€2,600–2,800<small>/月</small></div><div class="k">額面(要求度2-4+個人業績)</div></div>
+    <div class="stat"><div class="v">≈€2,000<small>/月</small></div><div class="k">税引後の手取り目安</div></div>
+    <div class="stat"><div class="v">100%</div><div class="k">フルタイム・1名募集</div></div>
+  </div>
+
+  <div class="secbar"><h3>11の観点 + 移住メモ</h3><div class="rule"></div></div>
+  <div class="grid">
+
+    <article class="persp">
+      <span class="eyebrow">Employment</span>
+      <h4>「雇用」としての博士</h4>
+      <p>フィンランドの博士は雇用です。本件は3年の有期雇用(開始時期交渉可)、フルタイム100%、試用期間6ヶ月。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>学生ではなく被雇用者=給与・社会保険・有給休暇あり。授業料を払う日本の博士課程とは構造が根本的に異なる。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Salary</span>
+      <h4>給与の実額</h4>
+      <p>額面は月€2,600〜2,800(大学の要求度レベル2-4+個人業績分、最大50%)。税・年金天引き後の手取りは概ね月€2,000前後です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>単身なら十分、二人だと倹約志向。詳細は「家計と暮らし」タブ参照。昇給は職務級と個人業績の評価で決まる。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Project</span>
+      <h4>3年の明確なプロジェクト</h4>
+      <p>資金が確保された明確な3年プロジェクトです。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>3年は欧州では標準的だが、論文・修了の時間管理はシビア。延長の可否は資金次第。タイムラインは下部参照。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Benefits</span>
+      <h4>福利厚生 — 想像以上に手厚い</h4>
+      <p>職域医療(occupational health=働く人向けの医療で、公的医療の行列を待たずに受診可)、メンタルヘルス支援、スポーツ・文化・歯科にも使えるウェルネス手当(ePassi)、自転車補助、学食割引、国のHPC(高性能計算)アクセス、オープンソース貢献の機会。詳細は下の一覧へ。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>特に職域医療は実利が大きい。一般の公的医療は非緊急で待つが、就労者は職域医療で速やかに受診できる。育児・休暇の手当も込み(下表)。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Social security</span>
+      <h4>社会保険・年金</h4>
+      <p>被雇用者として現地の年金・社会保険に加入します。日・フィンランド社会保障協定(2022年発効)で加入期間を通算できます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>日本の国民年金は任意加入で記録継続を検討。Kela加入で医療・各種給付の対象に。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Leave</span>
+      <h4>労働時間と休暇</h4>
+      <p>研究職は年1,612労働時間で給与は12ヶ月支給。年次有給は手厚く(勤続に応じ年5〜7.5週相当)、休暇手当(lomaraha)も。クリスマスと夏に休暇が集中します。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>日本より休みが取りやすい文化。長期休暇を使えば帰省・旅行が現実的(頻度は家計タブで試算)。柔軟勤務・リモート(条件付きで国外リモートも)可。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Supervision</span>
+      <h4>指導関係</h4>
+      <p>指導教員のもとで、国際的に活発な研究環境で進めます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>博士は対等に近い同僚的関係。指導教員との相性が満足度を大きく左右するため、面接で人柄を確かめておきたい。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Field</span>
+      <h4>数理的手法と研究テーマの将来性</h4>
+      <p>高度な数理科学・計算機科学的手法を用いた研究は、特定の応用分野に縛られず、医用・地球物理イメージングから産業界の多様な課題にまで転用可能な強力なスキルセットになります。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>学術にも産業にも開かれた汎用性の高いスキル。確率論や統計、アルゴリズム開発などの素地があれば接続しやすく、学位取得後のキャリア出口の選択肢を格段に増やします。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Onboarding</span>
+      <h4>着任の実務(ビザ・登録)</h4>
+      <p>研究者の在留許可 → DVV登録 → henkilötunnus → 銀行 → Kela → 税カード(Vero)の順で立ち上げます。配偶者は家族として在留・就労できます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>開始前から書類(学位証明・結婚証明等の翻訳・認証)を準備。大学や市の案内に沿って順序立てて進める。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Exit</span>
+      <h4>キャリアの出口</h4>
+      <p>修了後はフィンランドの求職許可があり、学術・産業の双方向に開かれます。EU域内移動は別制度(Blue Card / EU長期居住 / 市民権)です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>3年のうちに「次」を設計。永住要件(継続4年+所得 or 学位+就労 or 言語)も視野に入れておく。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Risks</span>
+      <h4>リスク・留意点</h4>
+      <p>有期・3年・試用6ヶ月で、給与は生活ぎりぎり、論文・修了には不確実性があります。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>「研究職を本気で志すか」を固めて臨むことが前提。家計はパートナー就労を前提にすると安定する。</p></div>
+    </article>
+
+  </div>
+
+  <div class="secbar"><h3>福利厚生の詳細(某北欧大学の例)</h3><div class="rule"></div></div>
+  <p style="color:var(--ink-soft);font-size:15px;margin:0 0 4px">大学の公式情報から。給与の額面以上に、医療・育児・休暇・健康補助が「総報酬」として効きます。</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>区分</th><th>内容</th><th>移住者にとっての意味</th></tr></thead>
+      <tbody>
+        <tr><th>労働時間</th><td>研究職は年1,612労働時間、給与は12ヶ月支給</td><td>年間裁量の総量管理。柔軟に配分しやすい</td></tr>
+        <tr><th>年次有給</th><td>勤続に応じ年5〜7.5週相当+休暇手当(lomaraha)</td><td>長期休暇で帰省・旅行が現実的</td></tr>
+        <tr><th>柔軟勤務・リモート</th><td>フレックス、キャンパス/在宅併用。条件付きで国外リモートも可</td><td>一時帰国中の勤務など柔軟性が高い</td></tr>
+        <tr><th>職域医療</th><td>occupational health(産業医療)で一般医療を受診可</td><td>公的医療の待ち時間を回避できる実利大</td></tr>
+        <tr><th>メンタルヘルス</th><td>各種メンタルヘルスサービスへのアクセス</td><td>移住ストレス・冬季の落ち込みの備え</td></tr>
+        <tr><th>ウェルネス手当</th><td>スポーツ・文化・歯科にも使える金銭的補助(ePassi)+学割スポーツ</td><td>ジム・文化・歯科の自己負担を圧縮</td></tr>
+        <tr><th>自転車補助</th><td>bicycle benefit、学食割引</td><td>自転車都市で交通費・食費を抑制</td></tr>
+        <tr><th>育児・家族</th><td>Kelaの育児給付を補完する一部有給の育児休暇、有給の子の看護休暇</td><td>子を持つ時期の家計・休暇の安心材料</td></tr>
+        <tr><th>能力開発・環境</th><td>継続的スキル開発、世界水準の研究設備、国のHPC、オープンソース貢献</td><td>研究生産性とキャリア資本に直結</td></tr>
+        <tr><th>着任支援</th><td>International Staff Guide、Get settled サービス、海外からの着任者支援</td><td>初期手続きの伴走で立ち上げが速い</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><p><strong>配偶者・家族の統合支援(配偶者に直結):</strong> 多くの大学は国際人材定着のためプログラムを運営しています。例えば<strong>Spouse Network</strong> のような仕組みでは、国際スタッフの配偶者・パートナー向けに月例の集まりで経験やヒントを共有し、就職とネットワークの「セーフティネット」を作る場を提供します。「配偶者はキャリアや趣味を手放して移ってくることが多い」という前提に立った支援です。もう一つの <strong>Buddy Programme</strong> のような制度では、新任者を経験豊富な在住スタッフと1対1でマッチングし、低負荷な交流で着任後の孤立を防ぎます。なお、こうした集まりでも<strong>共通言語がフィンランド語になる場面が多く</strong>、語学学習が交友と統合の鍵になります。</p></div>
+
+  <div class="secbar"><h3>現実的なタイムライン</h3><div class="rule"></div></div>
+  <div class="timeline">
+    <div class="tl"><div class="when">2026年 夏</div><h4>オファー受諾の準備</h4><p>オファーを受けたら勤務先へ退職通知、在留許可申請を開始、各書類の翻訳・認証に着手。</p></div>
+    <div class="tl"><div class="when">2026年 夏〜秋</div><h4>渡航準備</h4><p>住居探し、ビザ取得、引越と各種手配(詳細は「持ち物・引越プラン」タブへ)。</p></div>
+    <div class="tl"><div class="when">2026年 秋〜冬</div><h4>着任・契約開始(試用6ヶ月)</h4><p>DVV登録・henkilötunnus取得・銀行口座・Kela・税カードを順に。生活インフラの立ち上げと語学開始。</p></div>
+    <div class="tl"><div class="when">〜半年後</div><h4>試用期間・研究の土台づくり</h4><p>テーマの基礎固め。最初の方向付け。</p></div>
+    <div class="tl"><div class="when">Year 1</div><h4>基礎構築・最初の成果</h4><p>手法の確立と最初の数値結果、国際会議での発表。研究ネットワークづくり。</p></div>
+    <div class="tl"><div class="when">Year 2</div><h4>主要研究・論文</h4><p>中核となる結果の生産と論文化。共同研究の本格化。</p></div>
+    <div class="tl"><div class="when">Year 3</div><h4>学位審査・次の進路決定</h4><p>論文完成・学位審査。学術/産業/帰国の選択を確定し、永住要件の進捗も確認。</p></div>
+  </div>
+  <p class="src">出典: 各大学公募情報 / Migri / 日本年金機構(社会保障協定)</p>
+</section>
+
+<section class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
+  <div class="phead">
+    <span class="eyebrow">家計と暮らし · Living on the salary</span>
+    <h2>手取り€2,000で二人暮らし</h2>
+    <p>「1人分の収入(手取り€2,000)で二人が暮らす」前提のストレステスト。倹約すれば成立し、パートナーが働けば余裕が出ます。休暇・帰省の頻度も試算します。</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">≈€1,500<small>/月</small></div><div class="k">二人の必須生活費(目安)</div></div>
+    <div class="stat"><div class="v">≈€500<small>/月</small></div><div class="k">可処分(貯蓄・旅行・娯楽)</div></div>
+    <div class="stat"><div class="v">年1回</div><div class="k">対日本の帰省(1人収入での現実値)</div></div>
+    <div class="stat"><div class="v">5–6週</div><div class="k">年次有給(休暇は取りやすい)</div></div>
+  </div>
+
+  <div class="secbar"><h3>サンプル家計(手取り€2,000・二人)</h3><div class="rule"></div></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>項目</th><th>月額(目安)</th><th>メモ</th></tr></thead>
+      <tbody>
+        <tr><th>家賃(2室・暖房込)</th><td>€700</td><td>市営住宅などで圧縮可。無家具が基本</td></tr>
+        <tr><th>電気・水・ネット</th><td>€130</td><td>冬は電気代が上昇。プロバイダ比較で節約</td></tr>
+        <tr><th>食費(二人)</th><td>€450</td><td>自炊前提。Lidl等で節約、外食は高い</td></tr>
+        <tr><th>交通(定期+自転車)</th><td>€60</td><td>自転車都市で車不要。冬装備のみ</td></tr>
+        <tr><th>携帯(2回線)</th><td>€40</td><td>月額契約が割安</td></tr>
+        <tr><th>住宅保険(home insurance)</th><td>€15</td><td>賃貸で原則必須</td></tr>
+        <tr><th>医療・日用・衣類</th><td>€100</td><td>Kela還付あり。冬物は初期に必要</td></tr>
+        <tr class="total"><th>必須計</th><td>≈€1,495</td><td>残り ≈€505 が可処分</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><p><strong>結論:</strong> 1人分の手取り€2,000でも、ヘルシンキ以外の地方都市は比較的安価なため<strong>二人の必須生活費(約€1,500)を賄い、月約€500を貯蓄・旅行・娯楽に回せます</strong>。倹約は要りますが破綻はしません。<strong>パートナーが働けば</strong>(研究者の家族として就労可)、この€500が大きく増え、生活の質が一段上がります。金額は目安で、住居・為替・物価で変動します。</p></div>
+
+  <div class="secbar"><h3>休暇・帰省・旅行 — 12の観点</h3><div class="rule"></div></div>
+  <div class="grid">
+
+    <article class="persp">
+      <span class="eyebrow">Income basis</span>
+      <h4>手取りの前提</h4>
+      <p>額面€2,600〜2,800 → 手取り≈€2,000(雇用1人分)。パートナー就労があれば家計は大きく好転します。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>以下は「1人収入で二人」のストレステスト。二本目の収入があるかが生活の質を決める最大要因。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Rent</span>
+      <h4>家賃</h4>
+      <p>地方都市はHelsinkiより安く、2室(kaksio)で概ね€650〜800、暖房込みが多い。市営等でさらに抑制できます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>無家具が基本、敷金1〜2ヶ月。中古家具・Facebook Marketplaceで初期費用を圧縮するのが定番。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Utilities</span>
+      <h4>光熱・通信</h4>
+      <p>暖房は家賃込みが多いものの、電気は別契約のことがあります。電気+水+ネットで月およそ€100〜150です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>冬は電気代が上がる。sähkönhinta.fi等でプロバイダを比較。退去時は電気契約の解約を忘れない。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Food</span>
+      <h4>食費</h4>
+      <p>二人で月およそ€400〜550。Lidl等で節約でき、外食は高めです。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>自炊が基本。日本食材は割高だが入手は可能。中古・リサイクル文化が家計を助ける。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Transport</span>
+      <h4>交通</h4>
+      <p>バス定期は月€50〜60/人ほど。自転車併用で大きく圧縮できます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>自転車都市なので車は不要。冬用タイヤなどの装備のみで、維持費を抑えられる。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Leave</span>
+      <h4>休暇制度</h4>
+      <p>年次有給は手厚く(年5〜6週相当)、大学はクリスマスと夏に休暇が集中します。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>日本より休みやすい。長期休暇を帰省・旅行に充てやすいのが大きな利点。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Home visit</span>
+      <h4>帰省(対日本)</h4>
+      <p>HEL/地方都市〜東京の往復は概ね€700〜1,200/人(現状はロシア上空回避で割高・長時間。再開で改善余地)。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>可処分を充てれば夫婦で年1回が現実的。パートナー就労なら年1〜2回に。航空券は早期予約が要。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">EU trips</span>
+      <h4>欧州旅行</h4>
+      <p>Helsinki等から格安航空で欧州各地へ往復€50〜150程度と安価です。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>近距離旅行は安く頻繁に行ける。年数回の欧州小旅行は無理なく可能。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Savings</span>
+      <h4>貯蓄余力</h4>
+      <p>1人収入だと貯蓄は薄い数年になります。パートナー就労で改善します。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>将来の田舎の日本での住宅頭金計画と、この低貯蓄期間の整合を意識しておく。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Healthcare cost</span>
+      <h4>医療と予備費</h4>
+      <p>公的医療(Kela還付)で大病の家計リスクは低い一方、非緊急は待ち時間があります。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>住宅保険と予備費は確保。常用薬は当面分を持参し、現地での入手可否を事前確認。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Partner work</span>
+      <h4>パートナー就労の効果</h4>
+      <p>研究者の家族として就労が可能。月数百ユーロでも家計の余裕とビザ所得基準の両面で効きます。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>就労「権利」はあるが、現地での専門職の実在性は要確認。ここが生活設計の分かれ目。</p></div>
+    </article>
+
+    <article class="persp">
+      <span class="eyebrow">Verdict</span>
+      <h4>二人暮らしの総括</h4>
+      <p>€2,000・1人収入は「成立するが倹約」、パートナー就労で「快適」。これが現実的な見立てです。</p>
+      <div class="note"><span class="nk">日本からの移住メモ</span><p>生活は成り立つ。質を上げる鍵は二本目の収入。まずは1人収入でも回る設計を土台にする。</p></div>
+    </article>
+
+  </div>
+  <p class="src">出典: 大学公募(給与)/ InfoFinland(生活費・住宅・交通)/ Finnair(航空券)。金額は目安で為替・物価により変動。</p>
+</section>
+
+<section class="panel" id="p5" role="tabpanel" aria-labelledby="t5">
+  <div class="phead">
+    <span class="eyebrow">手続きの全体像 · Relocation roadmap</span>
+    <h2>移住のステップ — 何を、いつ</h2>
+    <p>オファー受諾から定着までに必要な手続きを、<strong>まず「しなければならないこと」</strong>を順にまとめます。各項目に詳細と、海外移住一般の体験を添えました。</p>
+  </div>
+  <div class="callout"><p><strong>使い方の注:</strong> 手順は研究者本人+帯同家族のケースを想定した一般的な流れです。在留資格・税・登録の確定情報は、Migri・DVV・Vero・Kela等で必ず確認してください。</p></div>
+
+  <div class="phase"><span class="pl">Phase A</span><h3>出発前(日本):契約・ビザ・日本側手続き</h3><div class="rule"></div></div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">1</span><h4>オファー受諾と雇用契約の確認</h4></div>
+    <p>開始日、試用6ヶ月、給与レベル、勤務形態を契約書で確認し、受諾の意思表示と開始日を調整します。すべての後続手続きの起点です。</p>
+    <div class="exps">
+      <div class="exp gen"><span class="el">海外移住一般</span><p>「開始日・ビザ要否・必要書類」を最初に固めると後工程が一気に楽になる、という声が多い。</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">2</span><h4>研究者の在留許可をオンライン申請(本人)</h4></div>
+    <p>enterfinland.fi でオンライン申請し、Migriオフィスで本人確認。<strong>henkilötunnus(個人識別番号)は在留許可と同時に請求</strong>できます。雇用契約・パスポート等を添付。</p>
+    <div class="exps">
+      <div class="exp fi"><span class="el">現地(FIN)</span><p>「henkilötunnusは在留許可と一緒に取れる。これがないと銀行も携帯も始まらない」と移住者は口を揃える。</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">3</span><h4>配偶者・子の家族在留許可(同時申請を推奨)</h4></div>
+    <p>配偶者は家族の絆に基づく在留許可を申請し、就労も可能です。家族が大きく遅れて来ないなら、<strong>家族全員分を同時に申請</strong>するのがDVV/Migriの推奨。</p>
+    <div class="exps">
+      <div class="exp fi"><span class="el">現地(FIN)</span><p>案内も「家族が大きく遅れないなら同時申請を」と明記している。</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">4</span><h4>公的書類の翻訳・認証(アポスティーユ+公認翻訳)</h4></div>
+    <p>学位・成績・パスポート・戸籍/結婚証明など。<strong>フィンランド語/スウェーデン語/英語以外の原本は、公認翻訳者の翻訳と、必要に応じてアポスティーユ等の認証</strong>が要ります。日本で先に取得を。</p>
+    <div class="exps">
+      <div class="exp gen"><span class="el">海外移住一般</span><p>「公的書類の英訳・アポスティーユを早めに」は共通の難所。出国後は取りにくい。</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">5</span><h4>Migri本人確認の予約(渡航前・着任初週狙い)</h4></div>
+    <p>Migriの本人確認はオンライン予約(migri.vihta.com)。<strong>渡航前に予約し、着任の最初の数日を狙います</strong>。枠が埋まりやすいので、空きが出たら前倒しを。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">6</span><h4>現職の退職手続き</h4></div>
+    <p>数ヶ月前に上司へ通知すれば間に合うのが一般的です。引き継ぎ・有給消化・離職票等。在留許可の見込みと退職日を整合させるのが安全です。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">7</span><h4>住民票(転出届)・マイナンバー等の日本側行政</h4></div>
+    <p>海外転出届、マイナンバーの扱い、印鑑証明など、<strong>出国前にしか取れない日本の書類</strong>を取得しておきます。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">8</span><h4>国民年金の任意加入</h4></div>
+    <p>海外転出後も<strong>任意加入で記録を継続</strong>できます。日・フィンランド社会保障協定により、両国の加入期間は通算されます。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">9</span><h4>健康保険の脱退+渡航前の医療準備</h4></div>
+    <p>国民健康保険の脱退。<strong>健診・歯科・予防接種</strong>を済ませ、常用薬の当面分・お薬手帳・診療情報の英訳を用意します。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">10</span><h4>税の出国手続き</h4></div>
+    <p>納税管理人の選任・出国前の確定申告、<strong>国外転出時課税(出国税)</strong>の該当確認(有価証券要件など)。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">11</span><h4>金融(NISA/iDeCo・非居住者口座・送金)</h4></div>
+    <p>NISAは原則閉鎖(現地雇用は5年継続の例外対象外になりやすい)、iDeCoは運用指図者化(拠出停止)、<strong>非居住者対応の銀行・証券へ集約</strong>、海外送金・国際カードの準備。</p>
+  </div>
+
+  <div class="phase"><span class="pl">Phase B</span><h3>出発前(フィンランド側の準備)</h3><div class="rule"></div></div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">12</span><h4>住居探し・賃貸契約・ホーム保険</h4></div>
+    <p>市営・学生・民間から。<strong>無家具が基本、敷金1〜2ヶ月、ホーム保険は原則必須</strong>。暖房は家賃込みが多いが電気は別契約のことも。</p>
+    <div class="exps">
+      <div class="exp gen"><span class="el">海外移住一般</span><p>「着任前は仮住まい→現地で本契約」の二段構えが安全、という体験談が多い。</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">13</span><h4>航空券・初期宿泊の手配</h4></div>
+    <p>Helsinki乗継等で。初期は短期宿泊を確保し、本契約住居の入居日と接続します。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">14</span><h4>日本側の各種解約</h4></div>
+    <p>携帯・公共料金・サブスク・自動車・保険等の解約/休止。解約漏れの課金事故が多いのでチェックリスト化を。</p>
+  </div>
+
+  <div class="phase"><span class="pl">Phase C</span><h3>到着後(現地での登録手続き)</h3><div class="rule"></div></div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">15</span><h4>入国・在留カードの受け取り</h4></div>
+    <p>在留許可カードを受領します。henkilötunnusはカードや通知書に記載されていることが多いです。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">16</span><h4>DVV登録・henkilötunnus確定・転入届・居住自治体</h4></div>
+    <p>DVVに<strong>本人で訪問</strong>し人口情報システムに登録。未取得ならhenkilötunnus取得、転入届(muuttoilmoitus)、居住自治体(kotikunta)の登録。1年以上滞在なら<strong>「常住・住所と居住自治体あり」を選択</strong>。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">17</span><h4>家族関係の登録(DVV)</h4></div>
+    <p>婚姻・親子関係をDVVに登録します(<strong>結婚証明・子の出生証明を翻訳・認証して持参</strong>)。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">18</span><h4>税カードをVeroで取得</h4></div>
+    <p>Vero(税務署)で税カードを取得(<strong>署名済み雇用契約を持参</strong>、多くはwalk-in)。半年超滞在で税居住者。毎年1月に新しい税カードが届きます。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">19</span><h4>銀行口座の開設</h4></div>
+    <p><strong>henkilötunnus+パスポートで、対面予約のうえ開設</strong>。オンラインバンキングID(電子認証=各種役所手続きの鍵)を取得します。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">20</span><h4>Kela登録・Kelaカード</h4></div>
+    <p>Kela(社会保険)に申請しKelaカードを取得。<strong>常住で要件を満たせば各種給付の対象</strong>に。医療・薬剤費の還付を受けられます。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">21</span><h4>電気・ネット契約、ホーム保険の発効</h4></div>
+    <p>電気は別契約のことが多く、プロバイダ比較(冬は高い)。ネット契約、ホーム保険の発効を入居と同時に。</p>
+  </div>
+
+  <div class="phase"><span class="pl">Phase D</span><h3>定着・継続</h3><div class="rule"></div></div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">22</span><h4>フィンランド語・統合トレーニング</h4></div>
+    <p>市の無料コース、<strong>統合トレーニング(kotoutumiskoulutus)</strong>に登録。仕事・生活・配偶者の就職に効きます。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">23</span><h4>在留許可の延長・永住の計画</h4></div>
+    <p>在留許可の延長手続きと、<strong>永住要件(継続4年居住+所得 or 学位+就労 or 言語)</strong>の進捗管理。博士期間中から経路を設計します。</p>
+  </div>
+
+  <p class="src">出典: Migri(在留許可・enterfinland.fi)/ DVV(外国人登録)/ InfoFinland(moving to Finland checklist)/ Vero・Kela / 各大学(着任手続きの実務)。確定情報は各機関で要確認。</p>
+</section>
+
+<section class="panel" id="p6" role="tabpanel" aria-labelledby="t6">
+  <div class="phead">
+    <span class="eyebrow">よくある疑問 · Q&amp;A</span>
+    <h2>Q&amp;A — 不安を一つずつ</h2>
+    <p>仕事・契約、配偶者とビザ、生活と適応、そして「海外で博士をすること」自体の悩みまで。各項目をタップで開きます。</p>
+  </div>
+  <div class="callout"><p><strong>はじめに:</strong> ビザ・労働法・税の確定的な扱いは個別事情で変わります。以下は一般的な考え方で、<strong>配偶者のビザはMigri(移民局)</strong>、<strong>試用期間や解雇は雇用契約書とフィンランド労働法</strong>、<strong>税はVero・税理士</strong>で必ず確認してください。</p></div>
+
+  <p class="qcat">A. 仕事・契約・お金</p>
+
+  <details class="qa">
+    <summary><span class="qmk">Q</span>6ヶ月の試用期間後にクビになるリスクは?<span class="qbadge">重要</span></summary>
+    <div class="ans">
+      <p>結論として<strong>リスクはゼロではないが低い</strong>、というのが実情です。フィンランドの労働法では試用期間(koeaika)は最長6ヶ月で、その間は労使どちらも通常より容易に契約を終了できます。ただし差別的・不当な理由による打ち切りは認められません。</p>
+      <p>本件は<strong>資金が確保された3年プロジェクトの博士</strong>で、勤務態度と進捗が常識的であれば、試用期間での打ち切りは例外的です。指導教員との明らかな不適合や重大な問題がない限り、通常はそのまま本採用に移行します。</p>
+      <p><strong>対策:</strong> 最初の半年で(1)指導教員との関係構築と期待値のすり合わせ、(2)可視的な進捗(コード・初期結果)を出すこと。これで試用期間は実質的に通過点になります。</p>
+      <p class="imp">具体的な解雇条件・予告期間は雇用契約書とフィンランド労働法で確認してください。</p>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qmk">Q</span>3年で学位が終わらなかったら?</summary>
+    <div class="ans">
+      <p>本件は<strong>3年分の資金</strong>です。延長は資金の有無次第で、自動的には保証されません。欧州では3.5〜4年かかる例もありますが、当初から論文化を意識した進め方が前提になります。</p>
+      <p><strong>対策:</strong> 1年目から成果を小さく論文化し、国際会議で露出。中間目標を区切って進捗を管理します。</p>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qmk">Q</span>昇給・ボーナスはある?手取りはどのくらい?</summary>
+    <div class="ans">
+      <p>給与は大学の要求度レベル2-4を基礎に、<strong>個人業績分(職務給の最大50%)</strong>が上乗せされます。額面は月€2,600〜2,800で、税引後の手取りは概ね<strong>月€2,000前後</strong>。加えて休暇手当(lomaraha)があります。</p>
+      <p>生活の成否は「家計と暮らし」タブの試算どおり、単身なら十分、二人なら倹約、パートナー就労で安定、です。</p>
+    </div>
+  </details>
+
+  <p class="qcat">B. 配偶者・家族・ビザ</p>
+
+  <details class="qa">
+    <summary><span class="qmk">Q</span>配偶者が退職してフィンランドに移る予定。ビザは大丈夫?<span class="qbadge">重要</span></summary>
+    <div class="ans">
+      <p>基本的に、妻(配偶者)は<strong>本人(研究者)との婚姻(家族の絆)に基づく在留許可</strong>を申請します。研究職に就く側が被雇用者としてフィンランドに在留するため、配偶者は家族として在留許可を得られ、<strong>就労も可能</strong>です。移住そのものは問題になりにくい構図です。</p>
+      <p>気をつけるべきは<strong>順序とタイミング</strong>です。(1)在留許可は申請から発給まで処理期間があります。(2)観光(シェンゲン90日のビザ免除)で先に入国して現地で待つことは可能ですが、<strong>就労開始には許可が必要</strong>です。(3)所得要件は世帯合算で、本人(研究者)の給与(必要なら手当)で判定されます。</p>
+      <p><strong>実務的な勧め:</strong> 「許可が出る前提で退職する」のはリスクなので、<strong>申請を早めに出し、発給の見込みを確認してから退職日を確定</strong>するのが安全です。</p>
+      <p class="imp">家族の在留許可の要件・処理期間・入国と就労開始の前後関係は、必ずMigri(移民局)で最新情報を確認してください。</p>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qmk">Q</span>妻は現地で働ける?仕事はある?</summary>
+    <div class="ans">
+      <p>就労する<strong>権利はあります</strong>(家族の在留許可)。課題は権利ではなく職の絶対量で、大都市圏以外では労働市場の厚みは限られます。英語で機能する職を狙うなら計画的な活動が要ります。</p>
+      <p>強い味方として、大学の<strong>Spouse Network</strong> が国際スタッフの配偶者に就職支援・ネットワーク・統合プログラムを提供しています。市の窓口や在住者SNSグループも接点になります。</p>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qmk">Q</span>妻の就職は実際どのくらい難しい?<span class="qbadge">本音</span></summary>
+    <div class="ans">
+      <p>正直に言うと、<strong>配偶者の就職は移住の最難関の一つ</strong>です。最大の壁は<strong>フィンランド語要件</strong>で、IT・技術職でも実際の応募段階で求められることが多く、公的部門は基本的にフィンランド語必須。</p>
+      <p>一方で道はあります。<strong>技術・研究・スタートアップは英語で機能しやすく</strong>、最初の1社に入れれば次は格段に楽になります。武器は、大学の支援網、市の<strong>移民求職支援(多言語)</strong>と統合トレーニング、LinkedInとネットワーキング。現実的な戦略は「<strong>早期にフィンランド語着手 × 英語で回る技術職を狙う × リモート/フリーランスも選択肢に</strong>」です。</p>
+    </div>
+  </details>
+
+  <p class="qcat">C. 生活・気候・適応</p>
+
+  <details class="qa">
+    <summary><span class="qmk">Q</span>冬の暗さは本当に大丈夫?</summary>
+    <div class="ans">
+      <p>11〜2月は日照が極端に短いです。<strong>冬季うつ(SAD)のリスクは現実</strong>で、ここを軽視しないことが大切です。</p>
+      <p>現地の定番の対処は、<strong>光療法ライト・ビタミンD・屋外運動の維持・社交の継続</strong>。大学のメンタルヘルス支援も使えます。</p>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qmk">Q</span>フィンランド語は必要?英語だけで暮らせる?</summary>
+    <div class="ans">
+      <p>大学・職場は英語で回るため、<strong>着任直後は英語で生活可能</strong>です。一方で日常の行政・医療・地域生活の基層はフィンランド語で、<strong>定住や配偶者の就職拡大には学習が効きます</strong>。市の無料・オンラインの語学コースがあります。</p>
+    </div>
+  </details>
+
+  <p class="qcat">D. 海外で博士をする — 一般的な悩み</p>
+
+  <details class="qa">
+    <summary><span class="qmk">Q</span>研究は孤独になりがち。メンタルは大丈夫?</summary>
+    <div class="ans">
+      <p>海外博士の共通の悩みです。支えになるのは<strong>指導教員との定期面談・研究グループ・国際コミュニティ・配偶者の存在</strong>。意識的に社会的接点を作ることが効きます。</p>
+    </div>
+  </details>
+
+  <details class="qa">
+    <summary><span class="qmk">Q</span>インポスター症候群(自分には能力がないという感覚)が心配</summary>
+    <div class="ans">
+      <p>海外博士に<strong>非常に多い</strong>悩みです。出版・研究の圧力に加え、家族や友人の支えが地理的に遠いことが拍車をかけます。「自分に博士をやる資格があるのか」という自己疑念は、実際の能力とは無関係に生じる典型的なものです。</p>
+      <p>対処は、<strong>仲間や指導教員と率直に話す・成果を小さく刻んで可視化する・完璧主義を手放す</strong>こと。大学のメンタルヘルス支援も使えます。</p>
+    </div>
+  </details>
+
+  <p class="src">出典: フィンランド労働法(試用期間の一般原則)/ Migri(家族の在留許可・就労・永住)/ InfoFinland(生活・統合・求職)。ビザ・労働法・税の確定情報は各機関で要確認。</p>
+</section>
+
+<section class="panel" id="p7" role="tabpanel" aria-labelledby="t7">
+  <div class="phead">
+    <span class="eyebrow">持ち物・通関と引越実務 · Belongings &amp; Moving Plan</span>
+    <h2>持ち物・通関と引越プラン</h2>
+    <p>単身先行・配偶者後追いの現実的な引越プランと、引っ越し荷物の通関(移転免税)、カテゴリ別の持ち込み可否、航空運賃と輸送費の推移を網羅します。</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">25.5%</div><div class="k">付加価値税(移転免税で回避可)</div></div>
+    <div class="stat"><div class="v">3ヶ月</div><div class="k">薬の持込上限(EU/EEA域外から)</div></div>
+    <div class="stat"><div class="v">肉・乳 不可</div><div class="k">EU域外からの肉・乳製品は禁止</div></div>
+    <div class="stat"><div class="v">1〜3ヶ月</div><div class="k">国際小包・船便の所要目安</div></div>
+  </div>
+
+  <div class="secbar"><h3>大原則:移転免税(Transfer of Residence)</h3><div class="rule"></div></div>
+  <div class="callout"><p>EU/フィンランドは、域外からの転居者の<strong>中古の身の回り品(removal goods)を関税・付加価値税(VAT、現在25.5%)免除</strong>で持ち込めます。条件は、(1)転居前にEU域外に継続12ヶ月以上居住(雇用証明等で証明)、(2)品物を6ヶ月以上所有・使用、(3)転居後12ヶ月以内に申告(分割可)、(4)同じ用途で使用、(5)必要なら1年以上の在留許可。<strong>最大の落とし穴:この免税は「就学(studies)を理由とする在留許可」は対象外</strong>と明記されています。雇用される博士研究員(就労/研究者許可)であれば対象になるはずですが、許可の種別が「研究者・就労」であることが前提なので、念のため Tulli に確認を。免税品は申告後12ヶ月は売却・譲渡不可(破ると課税)。申告には英/フィン/スウェーデン語の物品明細が必要で、2026年は電子申告。荷物が本人より先または後に着く場合でも期間内なら申告可能です。</p></div>
+
+  <div class="secbar"><h3>引越しプラン：単身先行・配偶者後追いケース</h3><div class="rule"></div></div>
+  <div class="timeline">
+    <div class="tl">
+      <div class="when">Phase 1: 夫の単身渡航時（着任時）</div>
+      <h4>飛行機の手荷物・預け入れ荷物のみ（最小限）</h4>
+      <p>最初は仮住まい（Airbnbやマンスリー）になる可能性が高く、多くの荷物を持ち込むと後で正式な家への移動が困難になります。<strong>追加の預け入れ荷物（課金）はせず、基本のスーツケースに収まる範囲</strong>に留めます。</p>
+      <div class="note" style="margin-top:8px"><span class="nk">運ぶべきもの</span><p>当面の衣類（秋物・防寒着の一部）、ノートPC等仕事道具、公的書類の原本（アポスティーユ済み証明書など）、当面の常用薬（英文処方箋付き）、数日分の日本食。</p></div>
+    </div>
+    <div class="tl">
+      <div class="when">Phase 2: 現地住所確定後 〜 妻の渡航前</div>
+      <h4>国際郵便（船便・航空便）での別送品発送</h4>
+      <p>夫が現地で正式なアパートメントを契約し、住所が確定したタイミングで、日本に残っている妻が荷物を梱包し、日本郵便等から国際小包として発送します。安価な<strong>船便（Surface）</strong>と、比較的早い<strong>航空便（Air/EMS等）</strong>を使い分けます。</p>
+      <div class="note" style="margin-top:8px"><span class="nk">運ぶべきもの</span><p>【船便（到着まで2〜3ヶ月）】冬本番用の重いコートやブーツ、急がない専門書、お気に入りの雑貨・食器、保存の利く日本食（※肉・乳製品を含まないもの）。<br>【航空便（到着まで1〜2週間）】船便に入れるには不安だが、すぐ使いたい生活用品や衣類。</p></div>
+    </div>
+    <div class="tl">
+      <div class="when">Phase 3: 妻の渡航時（合流時）</div>
+      <h4>飛行機の「追加荷物（Extra Baggage）」＋手荷物</h4>
+      <p>最後に妻が渡航する際、航空会社に課金して<strong>追加預け入れ荷物（通常1個23kgまで）</strong>をフル活用します。郵送の乱暴な扱いに耐えられない壊れ物や、高価な品はここで「ハンドキャリー」します。</p>
+      <div class="note" style="margin-top:8px"><span class="nk">運ぶべきもの</span><p>精密機器、郵送不可のバッテリー類、貴重品、絶対に割られたくない思い出の品、思いつく限りの日本食ストック（税関ルール厳守）、最後の衣類。</p></div>
+    </div>
+  </div>
+
+  <div class="secbar"><h3>荷物輸送手段の相場比較 (2026年目安)</h3><div class="rule"></div></div>
+  <p style="color:var(--ink-soft);font-size:15px;margin:0 0 12px">「船便（日本郵便）」「航空便/EMS（日本郵便）」「飛行機の追加預け入れ（航空会社）」の重量別トータルコストの概算です。<strong>重いものを安く送るなら圧倒的に「船便」</strong>ですが、時間がかかります。<strong>20kg前後のまとまった荷物なら、実は「飛行機の追加預け入れ（自分で運ぶ）」が航空便より割安</strong>です。</p>
+  
+  <div style="background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 12px">
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin:0 0 12px;font-size:12.5px;color:var(--ink-soft)">
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:0;border-top:2px solid #1E8E6E"></span>船便 (Surface)</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:0;border-top:2px dashed #C44D77"></span>航空便/EMS (Air)</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:0;border-top:2px solid #D85A30"></span>飛行機追加預け入れ (Extra Baggage)</span>
+    </div>
+    <svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" width="100%" style="max-width:720px;display:block" aria-label="輸送手段別のコスト比較グラフ">
+      <desc>重量とコストの相関グラフ。航空便が最も急激に価格が上がり、船便が最も安い。追加荷物は23kg単位の階段状になるが、ここでは目安としてプロット。</desc>
+      <line x1="48" y1="346.0" x2="706" y2="346.0" stroke="#E1E8ED" stroke-width="1"/>
+      <text x="41" y="350.0" text-anchor="end" font-family="monospace" font-size="11" fill="#7D8FA0">¥0</text>
+      <line x1="48" y1="268.4" x2="706" y2="268.4" stroke="#E1E8ED" stroke-width="1"/>
+      <text x="41" y="272.4" text-anchor="end" font-family="monospace" font-size="11" fill="#7D8FA0">¥10,000</text>
+      <line x1="48" y1="190.7" x2="706" y2="190.7" stroke="#E1E8ED" stroke-width="1"/>
+      <text x="41" y="194.7" text-anchor="end" font-family="monospace" font-size="11" fill="#7D8FA0">¥20,000</text>
+      <line x1="48" y1="113.1" x2="706" y2="113.1" stroke="#E1E8ED" stroke-width="1"/>
+      <text x="41" y="117.1" text-anchor="end" font-family="monospace" font-size="11" fill="#7D8FA0">¥30,000</text>
+      <line x1="48" y1="35.4" x2="706" y2="35.4" stroke="#E1E8ED" stroke-width="1"/>
+      <text x="41" y="39.4" text-anchor="end" font-family="monospace" font-size="11" fill="#7D8FA0">¥40,000</text>
+      <text x="48.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">0kg</text>
+      <text x="180.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">5kg</text>
+      <text x="312.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">10kg</text>
+      <text x="444.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">15kg</text>
+      <text x="576.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">20kg</text>
+      <text x="706.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">30kg</text>
+      <text x="13" y="181.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#46586A" transform="rotate(-90 13 181.0)">料金目安 (円)</text>
+      <polyline points="48.0,346.0 311.3,295.5 574.6,260.6 706.0,225.7" fill="none" stroke="#1E8E6E" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="308.3" y="292.5" width="6" height="6" fill="#1E8E6E"/>
+      <rect x="571.6" y="257.6" width="6" height="6" fill="#1E8E6E"/>
+      <rect x="703.0" y="222.7" width="6" height="6" fill="#1E8E6E"/>
+      <polyline points="48.0,346.0 157.6,260.6 311.3,183.0 574.6,35.4" fill="none" stroke="#C44D77" stroke-width="2.2" stroke-dasharray="7,4" stroke-linejoin="round"/>
+      <polygon points="157.6,257.0 154.2,263.4 161.0,263.4" fill="#C44D77"/>
+      <polygon points="311.3,179.4 307.9,185.8 314.7,185.8" fill="#C44D77"/>
+      <polygon points="574.6,31.8 571.2,38.2 578.0,38.2" fill="#C44D77"/>
+      <polyline points="48.0,346.0 552.0,190.7" fill="none" stroke="#D85A30" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="552.0" cy="190.7" r="4.2" fill="#D85A30"/>
+      <text x="552.0" y="178.0" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="#D85A30" font-weight="bold">1個(上限23kg) 約2万円</text>
+    </svg>
+  </div>
+  <div class="callout"><p><strong>グラフの読み方と注記:</strong> 料金は日本郵便および各航空会社の事前予約料金の一般的な目安です（為替や燃料サーチャージ等で変動します）。飛行機の追加荷物は「自分で空港まで運び、現地でも自力でアパートまで運ぶ労力」がかかる点に注意してください。重い本や食器はPhase 2で船便にし、衣類や食品をPhase 3の飛行機手荷物で運ぶのが王道です。</p></div>
+
+  <div class="secbar"><h3>カテゴリ別:何をどれだけ持ち込めるか</h3><div class="rule"></div></div>
+  <div class="grid">
+    <article class="persp">
+      <span class="eyebrow">Furniture</span>
+      <h4>家具・家電</h4>
+      <p>中古の自宅用家具・家電は移転免税で金額上限なく持ち込めます。ただし海外輸送費が高く、オウルの賃貸は無家具が基本でも主要家電は付くことが多いです。</p>
+      <div class="note"><span class="nk">ポイント</span><p>現地の中古(Tori・FB Marketplace)で揃える方が安いことが多い。電圧230V/50Hz・プラグはC/F型で、日本の100V家電はそのまま使えないものが多い。</p></div>
+    </article>
+    <article class="persp">
+      <span class="eyebrow">Cosmetics</span>
+      <h4>化粧品・日用品</h4>
+      <p>個人使用の常識的な量なら問題なし(移転荷物・スーツケースとも)。特別な禁止はありません。</p>
+      <div class="note"><span class="nk">ポイント</span><p>転売とみなされる量の新品はNG。中古でない新規購入品は空路の旅客免税枠430ユーロを超えると課税対象に。使い慣れた基礎化粧品・日焼け止めは持参が無難。</p></div>
+    </article>
+    <article class="persp">
+      <span class="eyebrow">Medicine</span>
+      <h4>薬 — 要注意</h4>
+      <p>EU/EEA域外(日本)から手荷物で持ち込めるのは<strong>個人使用で最大3ヶ月分</strong>。処方薬は処方箋/英文の医師証明を携帯。域外からの郵送取り寄せは禁止。</p>
+      <div class="note"><span class="nk">注意</span><p>麻薬・向精神薬はさらに厳格(シェンゲン証明書、14〜30日分)。日本で市販でもフィンランドでは処方薬扱いのことがある(Fimeaで要確認)。原箱+英文処方箋で携帯し、着任後は現地処方に切替(Kelaで償還)。</p></div>
+    </article>
+    <article class="persp">
+      <span class="eyebrow">Books</span>
+      <h4>本</h4>
+      <p>規制なし。移転免税の対象です。</p>
+      <div class="note"><span class="nk">ポイント</span><p>重く送料がかさむので、よく使う専門書だけ厳選し、残りは電子化/電子書籍が現実的。</p></div>
+    </article>
+    <article class="persp">
+      <span class="eyebrow">Food</span>
+      <h4>食べ物 — 肉・乳は不可</h4>
+      <p><strong>EU域外から到着する場合、肉・肉製品・乳製品(ミルク含有品)は一切持ち込み不可</strong>(密封・市販品でも不可)。ビーフジャーキー、肉エキス入り即席麺、チーズ等はNG。</p>
+      <div class="note"><span class="nk">持ち込める例</span><p>加工植物性食品(コーヒー、茶[量制限]、香辛料、乾燥ハーブ、缶詰、ナッツ、米、乾麺など肉乳不使用)。蜂蜜・卵など動物性は合計2kg、魚介類は20kg、乳児用/医療用food 2kgまで。味噌・醤油・海苔・緑茶は概ねOK、牛乳・肉を含むものは外す。</p></div>
+    </article>
+    <article class="persp">
+      <span class="eyebrow">Shipping</span>
+      <h4>持ち込み手段</h4>
+      <p>機内預けはFinnairの運賃クラス次第(エコノミーで概ね1〜2個×23kg)。超過手荷物・別送手荷物・航空貨物で追加可。</p>
+      <div class="note"><span class="nk">ポイント</span><p>家財一式は船便/航空便+国際引越業者(ドアツードア・通関代行)が一般的。アルコールは域外から少量のみ免税(蒸留酒1L等)。</p></div>
+    </article>
+  </div>
+
+  <div class="secbar"><h3>航空運賃の推移(2019=100)</h3><div class="rule"></div></div>
+  <p style="color:var(--ink-soft);font-size:15px;margin:0 0 12px">最効率=Finnairの東京〜ヘルシンキ直行(+ヘルシンキ〜オウル)、最安=中国系等の経由便(ロシア上空利用で安い)。単位の異なる4本を指数化して1軸で比較しています。</p>
+  <div style="background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 12px">
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin:0 0 12px;font-size:12.5px;color:var(--ink-soft)"><span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:0;border-top:2px solid #D85A30"></span>最効率ルート運賃・推定(直行/●)</span><span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:0;border-top:2px dashed #C44D77"></span>最安ルート運賃・推定(経由/▲)</span><span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:0;border-top:2px dotted #1E8E6E"></span>原油 Brent(■)</span><span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:0;border-top:2px solid #6A5EC8"></span>USD/JPY(✕)</span></div>
+    <svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" width="100%" style="max-width:720px;display:block" aria-label="2019年を100に指数化した東京〜ヘルシンキの最効率ルート運賃(推定)・最安ルート運賃(推定)・Brent原油・USD/JPYの2019〜2026年の推移"><desc>航空運賃と為替・原油は2022年以降に上昇し2024年前後にピーク。最安ルートは一貫して最効率より安い。</desc><line x1="48" y1="346.0" x2="706" y2="346.0" stroke="#E1E8ED" stroke-width="1"/><text x="41" y="350.0" text-anchor="end" font-family="monospace" font-size="11" fill="#7D8FA0">60</text><line x1="48" y1="268.4" x2="706" y2="268.4" stroke="#E1E8ED" stroke-width="1"/><text x="41" y="272.4" text-anchor="end" font-family="monospace" font-size="11" fill="#7D8FA0">100</text><line x1="48" y1="190.7" x2="706" y2="190.7" stroke="#E1E8ED" stroke-width="1"/><text x="41" y="194.7" text-anchor="end" font-family="monospace" font-size="11" fill="#7D8FA0">140</text><line x1="48" y1="113.1" x2="706" y2="113.1" stroke="#E1E8ED" stroke-width="1"/><text x="41" y="117.1" text-anchor="end" font-family="monospace" font-size="11" fill="#7D8FA0">180</text><line x1="48" y1="35.4" x2="706" y2="35.4" stroke="#E1E8ED" stroke-width="1"/><text x="41" y="39.4" text-anchor="end" font-family="monospace" font-size="11" fill="#7D8FA0">220</text><text x="48.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">2019</text><text x="142.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">2020</text><text x="236.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">2021</text><text x="330.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">2022</text><text x="424.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">2023</text><text x="518.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">2024</text><text x="612.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">2025</text><text x="706.0" y="364.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#7D8FA0">2026*</text><text x="13" y="181.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#46586A" transform="rotate(-90 13 181.0)">指数 (2019=100)</text><polyline points="48.0,268.4 142.0,206.2 236.0,223.7 330.0,126.6 424.0,74.2 518.0,29.6 612.0,64.5 706.0,91.7" fill="none" stroke="#D85A30" stroke-width="2.2" stroke-linejoin="round"/><circle cx="48.0" cy="268.4" r="3.2" fill="#D85A30"/><circle cx="142.0" cy="206.2" r="3.2" fill="#D85A30"/><circle cx="236.0" cy="223.7" r="3.2" fill="#D85A30"/><circle cx="330.0" cy="126.6" r="3.2" fill="#D85A30"/><circle cx="424.0" cy="74.2" r="3.2" fill="#D85A30"/><circle cx="518.0" cy="29.6" r="3.2" fill="#D85A30"/><circle cx="612.0" cy="64.5" r="3.2" fill="#D85A30"/><circle cx="706.0" cy="91.7" r="3.2" fill="#D85A30"/><polyline points="48.0,268.4 142.0,212.1 236.0,233.4 330.0,153.8 424.0,120.8 518.0,85.9 612.0,120.8 706.0,142.2" fill="none" stroke="#C44D77" stroke-width="2.2" stroke-dasharray="7,4" stroke-linejoin="round"/><polygon points="48.0,264.8 44.6,271.2 51.4,271.2" fill="#C44D77"/><polygon points="142.0,208.5 138.6,214.9 145.4,214.9" fill="#C44D77"/><polygon points="236.0,229.8 232.6,236.2 239.4,236.2" fill="#C44D77"/><polygon points="330.0,150.2 326.6,156.6 333.4,156.6" fill="#C44D77"/><polygon points="424.0,117.2 420.6,123.6 427.4,123.6" fill="#C44D77"/><polygon points="518.0,82.3 514.6,88.7 521.4,88.7" fill="#C44D77"/><polygon points="612.0,117.2 608.6,123.6 615.4,123.6" fill="#C44D77"/><polygon points="706.0,138.6 702.6,145.0 709.4,145.0" fill="#C44D77"/><polyline points="48.0,268.4 142.0,334.4 236.0,247.0 330.0,155.8 424.0,214.0 518.0,219.8 612.0,250.9 706.0,214.0" fill="none" stroke="#1E8E6E" stroke-width="2.2" stroke-dasharray="2,3" stroke-linejoin="round"/><rect x="45.0" y="265.4" width="6" height="6" fill="#1E8E6E"/><rect x="139.0" y="331.4" width="6" height="6" fill="#1E8E6E"/><rect x="233.0" y="244.0" width="6" height="6" fill="#1E8E6E"/><rect x="327.0" y="152.8" width="6" height="6" fill="#1E8E6E"/><rect x="421.0" y="211.0" width="6" height="6" fill="#1E8E6E"/><rect x="515.0" y="216.8" width="6" height="6" fill="#1E8E6E"/><rect x="609.0" y="247.9" width="6" height="6" fill="#1E8E6E"/><rect x="703.0" y="211.0" width="6" height="6" fill="#1E8E6E"/><polyline points="48.0,268.4 142.0,272.2 236.0,266.4 330.0,229.5 424.0,214.0 518.0,192.6 612.0,194.6 706.0,181.0" fill="none" stroke="#6A5EC8" stroke-width="2.2" stroke-linejoin="round"/><path d="M45.0,265.4 L51.0,271.4 M51.0,265.4 L45.0,271.4" stroke="#6A5EC8" stroke-width="1.8"/><path d="M139.0,269.2 L145.0,275.2 M145.0,269.2 L139.0,275.2" stroke="#6A5EC8" stroke-width="1.8"/><path d="M233.0,263.4 L239.0,269.4 M239.0,263.4 L233.0,269.4" stroke="#6A5EC8" stroke-width="1.8"/><path d="M327.0,226.5 L333.0,232.5 M333.0,226.5 L327.0,232.5" stroke="#6A5EC8" stroke-width="1.8"/><path d="M421.0,211.0 L427.0,217.0 M427.0,211.0 L421.0,217.0" stroke="#6A5EC8" stroke-width="1.8"/><path d="M515.0,189.6 L521.0,195.6 M521.0,189.6 L515.0,195.6" stroke="#6A5EC8" stroke-width="1.8"/><path d="M609.0,191.6 L615.0,197.6 M615.0,191.6 L609.0,197.6" stroke="#6A5EC8" stroke-width="1.8"/><path d="M703.0,178.0 L709.0,184.0 M709.0,178.0 L703.0,184.0" stroke="#6A5EC8" stroke-width="1.8"/></svg>
+  </div>
+  <div class="callout"><p><strong>読み方と注記:</strong>原油(Brent)とUSD/JPYは実勢の年平均ベースの近似値(2026は年初来/直近)。<strong>航空運賃の2本は推定値</strong>で、特定路線の月次運賃の公開時系列が存在しないため、距離・所要時間の変化・燃料・為替・報じられた運賃動向から再構成したillustrativeな水準です(実額は予約時期・需給で大きくぶれる)。2026は途中・変動が大きく、中東情勢で年央にBrentが一時約120ドルへ急騰後、約78ドルへ反落。2020年は原油急落でも減便で運賃は高止まり、2022年のロシア上空閉鎖+円安+燃料高で運賃上昇、円安ピークの2024年前後に運賃もピーク、という構図です。</p></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>年</th><th>Brent(平均 $/bbl)</th><th>USD/JPY(平均)</th><th>最効率・推定(往復¥)</th><th>最安・推定(往復¥)</th></tr></thead>
+      <tbody>
+        <tr><th>2019</th><td>64</td><td>109</td><td>110,000</td><td>85,000</td></tr>
+        <tr><th>2020</th><td>42</td><td>107</td><td>145,000</td><td>110,000</td></tr>
+        <tr><th>2021</th><td>71</td><td>110</td><td>135,000</td><td>100,000</td></tr>
+        <tr><th>2022</th><td>101</td><td>131</td><td>190,000</td><td>135,000</td></tr>
+        <tr><th>2023</th><td>82</td><td>140</td><td>220,000</td><td>150,000</td></tr>
+        <tr><th>2024</th><td>80</td><td>151</td><td>245,000</td><td>165,000</td></tr>
+        <tr><th>2025</th><td>70</td><td>150</td><td>225,000</td><td>150,000</td></tr>
+        <tr><th>2026*</th><td>~80(一時120)</td><td>158</td><td>210,000</td><td>140,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">出典: Finnish Customs/Tulli(移転免税・通関)/ 日本郵便(国際小包運賃)/ Fimea(薬)/ Ruokavirasto・EU food.ec.europa.eu(食品の個人輸入)/ Finnair・momondo・KAYAK(運賃・経路)/ Trading Economics・FRED(Brent・USD/JPY)。運賃は推定、原油・為替は近似。確定情報は各機関で要確認。</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <span class="eyebrow">出典と注記 · Sources</span>
+    <div class="srclist">
+      <div><b>大学公募情報 — 博士公募</b><span>varbi.com 等の大学求人サイト</span></div>
+      <div><b>Yle / E2 Research / EK — 外国人就労者の課題・言語・差別</b><span>yle.fi · ek.fi(international talents survey)</span></div>
+      <div><b>InfoFinland — フィンランド生活情報</b><span>infofinland.fi/en/home</span></div>
+      <div><b>Migri(移民局)— 在留・研究者・永住</b><span>migri.fi/en</span></div>
+      <div><b>DVV — 外国人登録・henkilötunnus・転入届</b><span>dvv.fi/en/foreigner-registration</span></div>
+      <div><b>Vero(税務署)/ Kela(社会保険)</b><span>vero.fi · kela.fi</span></div>
+      <div><b>日本年金機構 — 社会保障協定</b><span>nenkin.go.jp/service/shaho-kyotei</span></div>
+      <div><b>Weather Atlas / timeanddate</b><span>気温・日照・昼長</span></div>
+      <div><b>Finnish Customs (Tulli) — 移転免税・通関</b><span>tulli.fi/en/individuals/moving</span></div>
+      <div><b>Fimea — 薬の持ち込み</b><span>fimea.fi/en/for_public/travellers_medicines</span></div>
+      <div><b>Ruokavirasto / EU — 食品の個人輸入</b><span>ruokavirasto.fi · food.ec.europa.eu</span></div>
+    </div>
+    <p class="disc">本資料は2026年6月時点の公開情報に基づく整理で、税務・法務・在留資格・家計の確定的助言ではありません。実際の手続きや金額は、各大学のHR、フィンランド移民局(Migri)、税関等に必ず確認してください。気候値は長期平均(おおむね1991〜2020年)です。</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+    function select(tab){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function(p){
+        p.classList.toggle('active', p.id === tab.getAttribute('aria-controls'));
+      });
+    }
+    tabs.forEach(function(tab, i){
+      tab.addEventListener('click', function(){ select(tab); });
+      tab.addEventListener('keydown', function(e){
+        var idx = null;
+        if(e.key === 'ArrowRight') idx = (i + 1) % tabs.length;
+        else if(e.key === 'ArrowLeft') idx = (i - 1 + tabs.length) % tabs.length;
+        else if(e.key === 'Home') idx = 0;
+        else if(e.key === 'End') idx = tabs.length - 1;
+        if(idx !== null){ e.preventDefault(); tabs[idx].focus(); select(tabs[idx]); }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
